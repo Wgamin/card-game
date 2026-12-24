@@ -142,7 +142,9 @@ Kết quả:
 
 ### Bộ rút
 
-- Khi bắt đầu trận, card trong bộ bài sẵn được xáo và đưa vào bộ rút.
+- Mỗi ván mới bắt đầu bằng đúng **52 lá** từ bộ bài sẵn đã chọn.
+- Bộ bài sẵn phải có đúng 52 lá; nếu không, trận không được tạo.
+- Khi bắt đầu trận, 52 card trong bộ bài sẵn được xáo và đưa vào bộ rút.
 - Mỗi lượt rút tối đa 5 lá.
 - Số lá còn trong bộ rút được hiển thị trên giao diện.
 

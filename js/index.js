@@ -1,4 +1,5 @@
 const BASE_REWARD = 30;
+const STARTING_DECK_SIZE = 52;
 
         function updateMemeUI() {
             const balance = MemeStorage.getBalance();
@@ -104,8 +105,8 @@ const BASE_REWARD = 30;
                 card && String(card.deckId) === String(presetDeck.id)
             );
 
-            if (deckCards.length === 0) {
-                alert('Bộ bài sẵn chưa có card.');
+            if (deckCards.length !== STARTING_DECK_SIZE) {
+                alert(`Bộ bài sẵn phải có đúng ${STARTING_DECK_SIZE} lá.`);
                 return;
             }
 

@@ -2,6 +2,7 @@ let cards = [], playerHp = 20, wave = 1, playerHand = [];
 let enemySlots = Array(5).fill(null), playerSlots = Array(5).fill(null);
 let isGameOver = false, draggedCardIndex = null, selectedSlotIndex = null;
 let playerGraveyard = [], enemyGraveyard = [], turn = 1;
+const STARTING_DECK_SIZE = 52;
 const $id = id => document.getElementById(id);
 const cardKey = c => String(c?.id ?? `${c?.name}-${c?.base ?? c?.score}`);
 const graveyardKeys = new Set();
@@ -52,8 +53,8 @@ function startGame() {
     .find(item => String(item.id) === String(pending.deckId));
   cards = (JSON.parse(localStorage.getItem('gacha_cards')) || [])
     .filter(c => c && deck && String(c.deckId) === String(pending.deckId));
-  if (!cards.length) {
-    alert('Bộ bài sẵn ở trang chủ đang trống hoặc không tồn tại.');
+  if (cards.length !== STARTING_DECK_SIZE) {
+    alert(`Bộ bài sẵn ở trang chủ phải có đúng ${STARTING_DECK_SIZE} lá.`);
     window.location.href = 'index.html';
     return;
   }
