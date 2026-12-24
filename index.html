@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - Game Gacha & Card</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+
+<body>
+
+    <main class="w-full max-w-6xl pixel-box p-6 sm:p-8 lg:p-10 space-y-7 relative z-10">
+        <!-- Thanh trạng thái góc trên -->
+        <div
+            class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm tracking-wider text-slate-400 border-b-2 border-slate-700 pb-3">
+            <span class="pixel-font text-[10px] text-emerald-400">● READY</span>
+            <span class="pixel-font text-[10px] text-cyan-300 hidden sm:inline">PIXEL CARD &amp; GACHA HUB</span>
+            <span class="pixel-font text-[10px] text-yellow-300 pixel-blink">INSERT COIN</span>
+        </div>
+
+        <!-- Tiêu đề game -->
+        <header class="text-center space-y-2">
+            <h1 class="pixel-font text-xl sm:text-3xl leading-relaxed text-yellow-300 drop-shadow-[0_4px_0_#78350f]">
+                THẺ BÀI GACHA
+            </h1>
+            <p class="text-xl sm:text-2xl text-slate-300 leading-snug max-w-2xl mx-auto">
+                Hệ thống game thẻ bài tĩnh. Quản lý dữ liệu, quay gacha hoặc vào trận chiến ngay!
+            </p>
+        </header>
+
+        <!-- Bố cục 2 cột rộng rãi trên màn hình lớn -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Cột trái: Thống kê, Cược & Bộ bài -->
+            <section class="lg:col-span-7 pixel-inset p-5 sm:p-6 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div class="bg-[#090d18] border-2 border-slate-700 p-4 text-center">
+                        <p class="text-lg text-slate-400">Số dư meme</p>
+                        <span id="meme-balance"
+                            class="pixel-font text-lg sm:text-xl text-cyan-300 block mt-1.5">0</span>
+                    </div>
+
+                    <div class="bg-[#090d18] border-2 border-slate-700 p-4 text-center">
+                        <p class="text-lg text-slate-400">Số lá bộ bài đã chọn</p>
+                        <span class="pixel-font text-lg sm:text-xl text-yellow-300 block mt-1.5">
+                            <span id="deck-count">0</span> <span class="text-[10px] text-slate-300">LÁ</span>
+                        </span>
+                    </div>
+
+                    <div
+                        class="bg-[#090d18] border-2 border-slate-700 p-4 text-left sm:col-span-1 flex flex-col justify-center">
+                        <label for="deck-select" class="text-lg text-slate-400">Chọn bộ bài chiến đấu</label>
+                        <select id="deck-select" class="pixel-input w-full mt-1.5 p-2 text-sm">
+                            <option value="">Đang tải...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Cược meme -->
+                <div id="bet-panel" class="space-y-3 pt-1 text-left border-t-2 border-slate-800">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="stake-input" class="text-xl text-slate-200">
+                            Cược meme cho ván này:
+                        </label>
+                        <div class="grid grid-cols-4 gap-2 w-full sm:w-auto">
+                            <button type="button" onclick="setStakePercent(0)"
+                                class="pixel-pill px-3 py-2 text-[10px] text-slate-200">0</button>
+                            <button type="button" onclick="setStakePercent(0.25)"
+                                class="pixel-pill px-3 py-2 text-[10px] text-slate-200">25%</button>
+                            <button type="button" onclick="setStakePercent(0.5)"
+                                class="pixel-pill px-3 py-2 text-[10px] text-slate-200">50%</button>
+                            <button type="button" onclick="setStakePercent(1)"
+                                class="pixel-pill px-3 py-2 text-[10px] text-amber-300">ALL-IN</button>
+                        </div>
+                    </div>
+
+                    <input id="stake-input" type="number" min="0" value="0"
+                        class="pixel-input w-full p-3.5 text-sm sm:text-base">
+
+                    <p class="text-lg text-rose-300 leading-snug bg-[#160d18] border-2 border-rose-900/70 px-3.5 py-2">
+                        ! Cảnh báo: thua ván sẽ mất sạch số meme đã cược. Phần meme không cược trong ví vẫn giữ nguyên.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Cột phải: Chế độ chơi & Backup/Restore -->
+            <div class="lg:col-span-5 space-y-5">
+                <!-- Menu điều hướng -->
+                <section class="pixel-inset p-5 sm:p-6 space-y-3.5">
+                    <p class="pixel-font text-[10px] text-slate-400 text-left tracking-wider">
+                        &gt; CHỌN CHẾ ĐỘ
+                    </p>
+
+                    <button id="new-match-btn" onclick="startNewMatch()"
+                        class="pixel-btn btn-battle w-full p-4 text-white text-left">
+                        <span class="pixel-font block text-xs sm:text-sm">⚔️ CHƠI TRẬN MỚI</span>
+                        <span id="new-match-help" class="block text-lg sm:text-xl text-amber-100 mt-1">
+                            Cược meme rồi bắt đầu ván mới.
+                        </span>
+                    </button>
+
+                    <button id="resume-match-btn" onclick="resumeMatch()"
+                        class="pixel-btn btn-resume w-full p-4 text-slate-100 text-left disabled:cursor-not-allowed">
+                        <span class="pixel-font block text-xs sm:text-sm">▶ CHƠI TRẬN ĐANG BỎ DỞ</span>
+                        <span id="resume-match-help" class="block text-lg sm:text-xl text-slate-400 mt-1">
+                            Không có ván dở để tiếp tục.
+                        </span>
+                    </button>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <a href="gacha.html"
+                            class="pixel-btn btn-gacha block py-3.5 px-4 pixel-font text-xs text-center">
+                            🎲 QUAY GACHA
+                        </a>
+                        <a href="deck-manager.html"
+                            class="pixel-btn btn-gacha block py-3.5 px-4 pixel-font text-xs text-center">
+                            🧩 QUẢN LÝ BỘ BÀI
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Các ô save -->
+                <section class="pixel-inset p-4 text-left space-y-3">
+                    <h3 class="pixel-font text-[10px] text-slate-100">💾 SAVE GAME</h3>
+                    <button id="save-continue" type="button"
+                        class="pixel-btn btn-import w-full py-3 pixel-font text-xs text-white">▶ TIẾP TỤC</button>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button id="save-import" type="button"
+                            class="pixel-btn btn-export py-2.5 pixel-font text-[10px]">📤 IMPORT</button>
+                        <button id="save-new" type="button" class="pixel-btn btn-export py-2.5 pixel-font text-[10px]">＋
+                            VÁN MỚI</button>
+                    </div>
+                    <input id="save-file" type="file" accept=".json" hidden>
+                    <ul id="save-list" class="space-y-2 max-h-72 overflow-y-auto"></ul>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="./js/meme-storage.js"></script>
+    <script src="./js/save-manager.js"></script>
+    <script src="./js/index.js"></script>
+    <script src="./js/save-ui.js"></script>
+</body>
+
+</html>

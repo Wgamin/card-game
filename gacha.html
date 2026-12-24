@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gacha - Quay thẻ ngẫu nhiên</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/gacha.css">
+    <link rel="stylesheet" href="./css/card-ui.css">
+</head>
+<body class="min-h-screen">
+<div class="max-w-5xl mx-auto px-4 py-8 relative z-10 space-y-8">
+    <header class="pixel-box p-4 sm:p-5 flex flex-wrap justify-between items-center gap-4">
+        <a href="index.html" class="pixel-btn bg-slate-700 text-slate-100 px-4 py-2.5 pixel-font text-[10px] sm:text-xs">
+            ⬅ TRANG CHỦ
+        </a>
+        <h1 class="pixel-font text-sm sm:text-lg text-yellow-300 drop-shadow-[0_3px_0_#78350f] text-center">
+            ✨ GACHA - QUAY THẺ
+        </h1>
+        <a href="deck-manager.html" class="pixel-btn bg-blue-600 text-white px-4 py-2.5 pixel-font text-[10px] sm:text-xs">
+            QUẢN LÝ BỘ BÀI/CARD
+        </a>
+    </header>
+
+    <section class="max-w-lg mx-auto pixel-box p-6 sm:p-7 text-center space-y-5">
+        <div class="border-b-2 border-slate-700 pb-3">
+            <h2 class="pixel-font text-xs sm:text-sm text-yellow-300">QUAY THẺ NGẪU NHIÊN</h2>
+        </div>
+
+        <div class="pixel-inset p-3 flex flex-wrap items-center justify-between gap-2 text-xl">
+            <span class="text-cyan-300">
+                Số dư meme: <strong id="gacha-meme-balance" class="pixel-font text-xs text-yellow-300">0</strong>
+            </span>
+            <span class="text-slate-400">
+                Phí: <strong class="text-slate-200">50 meme</strong>
+            </span>
+        </div>
+
+        <div class="text-left">
+            <label for="gacha-deck" class="block text-xl text-slate-300 mb-1.5">Bộ bài nhận card:</label>
+            <select id="gacha-deck" class="pixel-select w-full p-3"></select>
+        </div>
+
+        <div id="gacha-result" class="min-h-[320px] flex items-center justify-center">
+            <div class="gacha-slot w-48 h-72 flex flex-col items-center justify-center text-slate-400 p-4 gap-2">
+                <span class="pixel-font text-lg text-yellow-300/70">?</span>
+                <span class="text-xl">Chưa quay card</span>
+            </div>
+        </div>
+
+        <button onclick="rollGacha()"
+            class="pixel-btn w-full py-3.5 bg-amber-500 text-slate-950 pixel-font text-xs sm:text-sm">
+            🎲 QUAY NGAY
+        </button>
+    </section>
+</div>
+
+<script src="./js/meme-storage.js"></script>
+<script src="./js/save-manager.js"></script>
+<script src="./js/gacha-data.js"></script>
+<script src="./js/gacha-utils.js"></script>
+<script src="./js/card-ui.js"></script>
+<script src="./js/gacha-gacha.js"></script>
+</body>
+</html>

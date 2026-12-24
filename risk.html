@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chọn hướng đi - Gacha Deck Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/risk.css">
+</head>
+<body>
+<main class="risk-modal">
+  <div class="hud-bar">
+    <span>● BONUS STAGE</span>
+    <span class="blink">RISK OR CASH</span>
+  </div>
+  <h1>Ván thắng! Chọn hướng đi</h1>
+  <p class="pot">Pot hiện tại: <strong id="risk-pot">0 meme</strong></p>
+  <button class="cashout-btn" onclick="cashOut()">Rút lui - nhận toàn bộ pot</button>
+  <div id="risk-options" class="risk-grid"></div>
+  <p id="risk-max-note" class="risk-note hidden">Đã đạt tối đa 4 bậc nâng vốn.</p>
+  <p class="risk-note">Đánh tiếp có rủi ro: nếu thua, pot nâng vốn sẽ mất sạch theo bậc hiện tại.</p>
+  <p id="risk-error" class="risk-note hidden"></p>
+</main>
+
+<script src="./js/meme-storage.js"></script>
+<script src="./js/save-manager.js"></script>
+<script src="./js/risk.js"></script>
+</body>
+</html>

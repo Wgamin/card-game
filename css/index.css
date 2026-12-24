@@ -1,0 +1,197 @@
+:root {
+    --pixel-bg: #0b0e1a;
+    --pixel-panel: #141a2e;
+    --pixel-panel-dark: #0d1221;
+    --pixel-border: #e2e8f0;
+    --pixel-gold: #ffd13b;
+    --pixel-cyan: #38f2ff;
+    --pixel-red: #ff3b5c;
+    --pixel-amber: #ff9f1c;
+    --pixel-blue: #3b82f6;
+}
+
+* {
+    box-sizing: border-box;
+    image-rendering: pixelated;
+}
+
+body {
+    font-family: 'VT323', monospace;
+    background-color: var(--pixel-bg);
+    background-image:
+        linear-gradient(to right, rgba(56, 242, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 242, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(255, 209, 59, 0.14), transparent 55%);
+    background-size: 24px 24px, 24px 24px, 100% 100%;
+    color: #f1f5f9;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body > main {
+    isolation: isolate;
+}
+
+/* Scanline nhẹ kiểu CRT */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom,
+            rgba(0, 0, 0, 0) 0px,
+            rgba(0, 0, 0, 0) 2px,
+            rgba(0, 0, 0, 0.18) 3px,
+            rgba(0, 0, 0, 0.18) 4px);
+    z-index: 1;
+}
+
+.pixel-font {
+    font-family: 'Press Start 2P', monospace;
+}
+
+/* Khung hộp pixel 8-bit */
+.pixel-box {
+    background-color: var(--pixel-panel);
+    border: 4px solid var(--pixel-border);
+    box-shadow:
+        inset -4px -4px 0px #090c16,
+        inset 4px 4px 0px rgba(255, 255, 255, 0.14),
+        0 0 0 4px #05070e,
+        0 12px 0 4px rgba(0, 0, 0, 0.65);
+}
+
+.pixel-inset {
+    background-color: var(--pixel-panel-dark);
+    border: 3px solid #334155;
+    box-shadow: inset 3px 3px 0px #05070e;
+}
+
+.pixel-input {
+    background-color: #070a14;
+    border: 3px solid #475569;
+    box-shadow: inset 3px 3px 0px #030409;
+    color: var(--pixel-cyan);
+    font-family: 'Press Start 2P', monospace;
+    outline: none;
+}
+
+.pixel-input:focus {
+    border-color: var(--pixel-gold);
+}
+
+/* Nút bấm pixel có độ lún */
+.pixel-btn {
+    position: relative;
+    border: 3px solid #f8fafc;
+    box-shadow:
+        inset -3px -3px 0px rgba(0, 0, 0, 0.45),
+        inset 3px 3px 0px rgba(255, 255, 255, 0.28),
+        0 5px 0px #05070e;
+    transition: transform 0.06s steps(2), box-shadow 0.06s steps(2), filter 0.1s steps(2);
+    cursor: pointer;
+}
+
+.pixel-btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+        inset -3px -3px 0px rgba(0, 0, 0, 0.45),
+        inset 3px 3px 0px rgba(255, 255, 255, 0.35),
+        0 6px 0px #05070e;
+}
+
+.pixel-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow:
+        inset -2px -2px 0px rgba(0, 0, 0, 0.45),
+        0 1px 0px #05070e;
+}
+
+.pixel-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    filter: grayscale(0.6);
+}
+
+.btn-battle {
+    background: linear-gradient(180deg, #ef4444 0%, #b45309 100%);
+}
+
+.btn-resume {
+    background-color: #1e293b;
+}
+
+.btn-gacha {
+    background-color: #eab308;
+    color: #090d16;
+}
+
+.btn-export {
+    background-color: #334155;
+}
+
+.btn-import {
+    background-color: #2563eb;
+}
+
+.pixel-pill {
+    border: 2px solid #64748b;
+    background-color: #1e293b;
+    box-shadow: 0 3px 0 #05070e;
+    font-family: 'Press Start 2P', monospace;
+    cursor: pointer;
+}
+
+.pixel-pill:hover {
+    border-color: var(--pixel-gold);
+    color: var(--pixel-gold);
+    transform: translateY(-1px);
+}
+
+.pixel-pill:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #05070e;
+}
+
+/* Blink cursor cho tiêu đề */
+@keyframes pixelBlink {
+
+    0%,
+    49% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 0.25;
+    }
+}
+
+.pixel-blink {
+    animation: pixelBlink 1.2s steps(1) infinite;
+}
+
+/* File input pixel */
+input[type="file"].pixel-file::file-selector-button {
+    font-family: 'VT323', monospace;
+    font-size: 1.05rem;
+    background: #1e293b;
+    color: #f8fafc;
+    border: 2px solid #94a3b8;
+    box-shadow: 0 2px 0 #05070e;
+    padding: 4px 10px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+input[type="file"].pixel-file::file-selector-button:hover {
+    border-color: var(--pixel-cyan);
+    color: var(--pixel-cyan);
+}
