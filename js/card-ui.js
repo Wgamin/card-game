@@ -10,6 +10,30 @@ function escapeCardHTML(value) {
     })[char]);
 }
 
+function getWesternSuitLabel(suit) {
+    if (typeof westernSuitLabel === 'function') return westernSuitLabel(suit);
+    return {
+        hearts: '♥',
+        diamonds: '♦',
+        clubs: '♣',
+        spades: '♠'
+    }[suit] || '';
+}
+
+function standardCardName(card) {
+    const rank = card?.rank || '';
+    const suit = getWesternSuitLabel(card?.suit);
+    const legacySuit = {
+        hearts: 'Cơ',
+        diamonds: 'Rô',
+        clubs: 'Chuồn',
+        spades: 'Bích'
+    }[card?.suit] || '';
+    return rank && suit
+        ? [`${rank} ${suit}`, legacySuit ? `${rank} ${legacySuit}` : '']
+        : [];
+}
+
 function registerCard(card, deckName = '') {
     if (!card) return;
     cardRegistry.set(String(card.id), {
@@ -24,8 +48,12 @@ function cardMarkup(card, options = {}) {
     registerCard(card, options.deckName || '');
     const id = escapeCardHTML(card.id);
     const score = Number(card.score) || 0;
-    const effect = card.effect
-        ? `<small class="effect-tag">${escapeCardHTML(describeEffect(card.effect))}</small>`
+    const suit = getWesternSuitLabel(card.suit);
+    const hasCustomName = Boolean(card.name) &&
+        !standardCardName(card).includes(card.name);
+    const effectText = typeof shortEffectLabel === 'function' ? shortEffectLabel(card.effect) : '';
+    const effect = effectText
+        ? `<small class="effect-tag" title="${escapeCardHTML(effectText)}">${escapeCardHTML(effectText)}</small>`
         : '';
     const image = card.image
         ? `<img class="art" draggable="false" alt="${escapeCardHTML(card.name)}" src="${escapeCardHTML(card.image)}">`
@@ -38,8 +66,10 @@ function cardMarkup(card, options = {}) {
 
     return `<${tag} class="game-card game-card-card${extraClass}" ${attributes}>
         <span class="gem">${score}</span>
+        ${suit ? `<span class="suit-badge suit-${escapeCardHTML(card.suit)}">${escapeCardHTML(suit)}</span>` : ''}
         ${image}
-        <div class="name">${escapeCardHTML(card.name)}${effect}</div>
+        ${hasCustomName ? `<div class="name">${escapeCardHTML(card.name)}</div>` : ''}
+        ${effect}
     </${tag}>`;
 }
 

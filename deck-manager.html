@@ -3,325 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản lý bộ bài và card</title>
+    <title>Quản lý Bộ bài - 52 Lá Tiêu Chuẩn</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="deck-manager.css">
     <link rel="stylesheet" href="./css/card-ui.css">
-    <style>
-        :root {
-            --pixel-bg: #0b0e1a;
-            --pixel-panel: #141a2e;
-            --pixel-panel-dark: #0d1221;
-            --pixel-border: #e2e8f0;
-            --pixel-gold: #ffd13b;
-            --pixel-cyan: #38f2ff;
-            --pixel-green: #22c55e;
-            --pixel-slate: #334155;
-        }
-
-        * {
-            box-sizing: border-box;
-            image-rendering: pixelated;
-        }
-
-        body {
-            font-family: 'VT323', monospace;
-            background-color: var(--pixel-bg);
-            background-image:
-                linear-gradient(to right, rgba(56, 242, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(56, 242, 255, 0.05) 1px, transparent 1px),
-                radial-gradient(circle at 50% 0%, rgba(255, 209, 59, 0.12), transparent 55%);
-            background-size: 24px 24px, 24px 24px, 100% 100%;
-            color: #f1f5f9;
-            min-height: 100vh;
-            margin: 0;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        /* Scanline CRT nhẹ */
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            background: repeating-linear-gradient(
-                to bottom,
-                rgba(0, 0, 0, 0) 0px,
-                rgba(0, 0, 0, 0) 2px,
-                rgba(0, 0, 0, 0.16) 3px,
-                rgba(0, 0, 0, 0.16) 4px
-            );
-            z-index: 50;
-        }
-
-        .pixel-font {
-            font-family: 'Press Start 2P', monospace;
-        }
-
-        .pixel-box {
-            background-color: var(--pixel-panel);
-            border: 4px solid var(--pixel-border);
-            box-shadow:
-                inset -4px -4px 0px #090c16,
-                inset 4px 4px 0px rgba(255, 255, 255, 0.14),
-                0 0 0 4px #05070e,
-                0 10px 0 4px rgba(0, 0, 0, 0.6);
-        }
-
-        .pixel-inset {
-            background-color: var(--pixel-panel-dark);
-            border: 3px solid #334155;
-            box-shadow: inset 3px 3px 0px #05070e;
-        }
-
-        .pixel-input {
-            background-color: #070a14;
-            border: 3px solid #475569;
-            box-shadow: inset 3px 3px 0px #030409;
-            color: #f8fafc;
-            font-family: 'VT323', monospace;
-            font-size: 1.25rem;
-            outline: none;
-        }
-
-        .pixel-input:focus {
-            border-color: var(--pixel-gold);
-        }
-
-        select.pixel-input {
-            cursor: pointer;
-        }
-
-        .pixel-btn {
-            position: relative;
-            border: 3px solid #f8fafc;
-            box-shadow:
-                inset -3px -3px 0px rgba(0, 0, 0, 0.45),
-                inset 3px 3px 0px rgba(255, 255, 255, 0.28),
-                0 4px 0px #05070e;
-            transition: transform 0.06s steps(2), box-shadow 0.06s steps(2), filter 0.1s steps(2);
-            cursor: pointer;
-        }
-
-        .pixel-btn:hover:not(:disabled) {
-            filter: brightness(1.08);
-            transform: translateY(-1px);
-            box-shadow:
-                inset -3px -3px 0px rgba(0, 0, 0, 0.45),
-                inset 3px 3px 0px rgba(255, 255, 255, 0.35),
-                0 5px 0px #05070e;
-        }
-
-        .pixel-btn:active:not(:disabled) {
-            transform: translateY(3px);
-            box-shadow:
-                inset -2px -2px 0px rgba(0, 0, 0, 0.45),
-                0 1px 0px #05070e;
-        }
-
-        .btn-green {
-            background-color: #16a34a;
-            color: #ffffff;
-        }
-
-        .btn-slate {
-            background-color: #334155;
-            color: #f1f5f9;
-        }
-
-        .btn-gold {
-            background-color: #eab308;
-            color: #090d16;
-        }
-
-        /* File input pixel */
-        input[type="file"].pixel-file::file-selector-button {
-            font-family: 'VT323', monospace;
-            font-size: 1.15rem;
-            background: #1e293b;
-            color: #f8fafc;
-            border: 2px solid #94a3b8;
-            box-shadow: 0 2px 0 #05070e;
-            padding: 4px 12px;
-            margin-right: 10px;
-            cursor: pointer;
-        }
-
-        input[type="file"].pixel-file::file-selector-button:hover {
-            border-color: var(--pixel-cyan);
-            color: var(--pixel-cyan);
-        }
-
-        /* Ép style pixel cho các thẻ được render động trong #deck-list và #card-list */
-        #deck-list > *,
-        #card-list > * {
-            border-radius: 0 !important;
-            border-width: 3px !important;
-            box-shadow: 0 4px 0 #05070e;
-        }
-
-        #card-list img,
-        #deck-list img {
-            border-radius: 0 !important;
-        }
-    </style>
+    <link rel="stylesheet" href="./css/deck-manager.css">
 </head>
 <body class="text-slate-100 min-h-screen">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 relative z-10 space-y-8">
-    <!-- Header điều hướng -->
-    <header class="pixel-box p-4 sm:p-5 flex flex-wrap justify-between items-center gap-4">
-        <a href="index.html" class="pixel-btn btn-slate px-4 py-2.5 pixel-font text-[10px] sm:text-xs">
-            ⬅ TRANG CHỦ
-        </a>
-        <h1 class="pixel-font text-sm sm:text-lg lg:text-xl text-yellow-300 drop-shadow-[0_3px_0_#78350f] text-center">
-            QUẢN LÝ BỘ BÀI &amp; CARD
-        </h1>
-        <a href="gacha.html" class="pixel-btn btn-gold px-4 py-2.5 pixel-font text-[10px] sm:text-xs">
-            🎲 QUAY GACHA
-        </a>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 relative z-10 space-y-6">
+
+    <!-- Top Arcade Header -->
+    <header class="pixel-box p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-700 pb-3">
+            <span class="pixel-font text-[10px] text-emerald-400">● DECK BUILDER</span>
+            <span class="pixel-font text-[10px] text-cyan-300 hidden sm:inline">CHUẨN BÀI TÂY 52 LÁ</span>
+            <span class="pixel-font text-[10px] text-yellow-300 pixel-blink">MEME: <span id="header-meme">0</span></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <h1 class="pixel-font text-base sm:text-xl text-yellow-300 drop-shadow-[0_3px_0_#78350f]">
+                    QUẢN LÝ BỘ BÀI
+                </h1>
+                <p class="text-xl text-slate-300 mt-1">
+                    Bộ bài phải có đủ <strong class="text-cyan-300">52 lá bài Tây tiêu chuẩn</strong> (4 tộc × 13 quân, không trùng) mới được vào trận đấu.
+                </p>
+            </div>
+
+            <nav class="pixel-nav" aria-label="Điều hướng chính">
+                <a href="index.html" class="pixel-tab">🏠 TRANG CHỦ</a>
+                <a href="deck-manager.html" class="pixel-tab is-active" aria-current="page">📚 BỘ BÀI</a>
+                <a href="card-manager.html" class="pixel-tab">🃏 LÁ BÀI</a>
+                <a href="gacha.html" class="pixel-tab">🎲 GACHA</a>
+            </nav>
+        </div>
     </header>
 
-    <!-- PHẦN 1: QUẢN LÝ BỘ BÀI -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-5 pixel-box p-5 sm:p-6">
-            <h2 id="deck-form-title" class="pixel-font text-xs sm:text-sm text-yellow-300 mb-4 leading-relaxed">
-                &gt; THÊM BỘ BÀI
-            </h2>
-            <form id="deck-form" class="space-y-4">
-                <input type="hidden" id="deck-id">
-                <div>
-                    <label for="deck-name" class="block text-xl text-slate-300 mb-1.5">Tên bộ bài</label>
-                    <input id="deck-name" required maxlength="60" placeholder="Nhập tên bộ bài..."
-                        class="pixel-input w-full p-3">
+    <!-- Main 2-column Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Cột trái: Form bộ bài + Danh sách bộ bài -->
+        <aside class="lg:col-span-4 space-y-6">
+            <!-- Tổng quan nhanh -->
+            <section class="pixel-box p-4 grid grid-cols-3 gap-3 text-center">
+                <div class="pixel-inset p-3">
+                    <p class="text-base text-slate-400">Tổng bộ</p>
+                    <strong id="stat-total-decks" class="pixel-font text-sm sm:text-base text-cyan-300 block mt-1">0</strong>
                 </div>
-                <div class="flex flex-wrap gap-3">
-                    <button class="pixel-btn btn-green px-5 py-2.5 pixel-font text-[10px] sm:text-xs">
-                        LƯU BỘ BÀI
-                    </button>
-                    <button type="button" onclick="resetDeckForm()" class="pixel-btn btn-slate px-5 py-2.5 pixel-font text-[10px] sm:text-xs">
-                        HỦY
-                    </button>
+                <div class="pixel-inset p-3">
+                    <p class="text-base text-slate-400">Đủ 52 lá</p>
+                    <strong id="stat-ready-decks" class="pixel-font text-sm sm:text-base text-emerald-400 block mt-1">0</strong>
                 </div>
-            </form>
-        </div>
-
-        <div class="lg:col-span-7 pixel-box p-5 sm:p-6">
-            <h2 class="pixel-font text-xs sm:text-sm text-yellow-300 mb-4 leading-relaxed">
-                &gt; DANH SÁCH BỘ BÀI
-            </h2>
-            <div id="deck-list" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-        </div>
-    </section>
-
-    <!-- PHẦN 2: QUẢN LÝ CARD -->
-    <section class="space-y-6">
-        <div class="pixel-box p-5 sm:p-6">
-            <h2 id="card-form-title" class="pixel-font text-xs sm:text-sm text-yellow-300 mb-5 leading-relaxed">
-                &gt; THÊM CARD MỚI
-            </h2>
-            <form id="card-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                <input type="hidden" id="card-id">
-
-                <div>
-                    <label for="card-name" class="block text-xl text-slate-300 mb-1.5">Tên Card</label>
-                    <input id="card-name" required maxlength="100" placeholder="Tên card..."
-                        class="pixel-input w-full p-3">
+                <div class="pixel-inset p-3">
+                    <p class="text-base text-slate-400">Kho chờ</p>
+                    <strong id="stat-total-cards" class="pixel-font text-sm sm:text-base text-yellow-300 block mt-1">0</strong>
                 </div>
+            </section>
 
-                <div>
-                    <label for="card-deck" class="block text-xl text-slate-300 mb-1.5">Bộ bài</label>
-                    <select id="card-deck" required class="pixel-input w-full p-3"></select>
-                </div>
-
-                <div>
-                    <label for="card-score" class="block text-xl text-slate-300 mb-1.5">Điểm (2 - 11)</label>
-                    <input id="card-score" type="number" min="2" max="11" required
-                        class="pixel-input w-full p-3 text-cyan-300">
-                </div>
-
-                <div>
-                    <label for="card-effect-trigger" class="block text-xl text-slate-300 mb-1.5">Điều kiện kích hoạt</label>
-                    <select id="card-effect-trigger" class="pixel-input w-full p-3">
-                        <option value="">Không có hiệu ứng</option>
-                        <option value="on_attack">Khi tấn công</option>
-                        <option value="on_survive">Khi sống sót sau đối đầu</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="card-effect-result" class="block text-xl text-slate-300 mb-1.5">Giá trị trả về</label>
-                    <select id="card-effect-result" class="pixel-input w-full p-3">
-                        <option value="">Không có kết quả</option>
-                        <option value="gain_points">Tăng Điểm của lá bài</option>
-                        <option value="heal_hp">Hồi HP chủ lá bài</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="card-effect-value" class="block text-xl text-slate-300 mb-1.5">Giá trị hiệu ứng (1 - 5)</label>
-                    <input id="card-effect-value" type="number" min="1" max="5" value="1"
-                        class="pixel-input w-full p-3 text-amber-300">
-                    <p class="text-base text-slate-400 mt-1">Cấu trúc: Điều kiện → Kết quả + Giá trị.</p>
-                </div>
-
-                <div class="md:col-span-2 lg:col-span-2">
-                    <label for="card-image-file" class="block text-xl text-slate-300 mb-1.5">Ảnh Card</label>
-                    <input id="card-image-file" type="file" accept="image/*"
-                        class="pixel-file pixel-inset w-full p-2.5 text-lg text-slate-300 cursor-pointer">
-                    <input type="hidden" id="card-image">
-                    <p class="text-base text-slate-400 mt-1">
-                        Khuyến nghị ảnh 500 × 700 px (tỷ lệ 5:7). Hệ thống tự cắt và đổi kích thước về 500 × 700 WebP.
-                    </p>
-                </div>
-
-                <div class="md:col-span-2 lg:col-span-1 flex flex-col justify-end gap-3">
-                    <div id="image-preview" class="hidden">
-                        <img id="preview-img" class="w-32 h-[179px] object-cover border-4 border-slate-500 shadow-[0_4px_0_#05070e]">
+            <!-- Form tạo / đổi tên bộ bài -->
+            <section class="pixel-box p-5">
+                <h2 id="deck-form-title" class="pixel-font text-xs text-yellow-300 mb-4 leading-relaxed">
+                    &gt; TẠO BỘ BÀI MỚI
+                </h2>
+                <form id="deck-form" class="space-y-3.5">
+                    <input type="hidden" id="deck-id">
+                    <div>
+                        <label for="deck-name" class="block text-xl text-slate-300 mb-1">Tên bộ bài</label>
+                        <input id="deck-name" required maxlength="60" placeholder="Ví dụ: Bộ Hoàng Kim..."
+                            class="pixel-input w-full px-3 py-2.5">
                     </div>
-                    <div class="flex flex-wrap gap-3">
-                        <button id="card-submit" type="submit" class="pixel-btn btn-green px-6 py-3 pixel-font text-[10px] sm:text-xs flex-1">
-                            THÊM CARD
+                    <div class="flex flex-wrap gap-2.5">
+                        <button type="submit" id="deck-submit-btn" class="pixel-btn btn-green px-4 py-2.5 pixel-font text-[10px] flex-1">
+                            ＋ LƯU BỘ BÀI
                         </button>
-                        <button type="button" onclick="resetCardForm()" class="pixel-btn btn-slate px-5 py-3 pixel-font text-[10px] sm:text-xs">
+                        <button type="button" onclick="resetDeckForm()" class="pixel-btn btn-slate px-4 py-2.5 pixel-font text-[10px]">
                             HỦY
                         </button>
                     </div>
+                </form>
+            </section>
+
+            <!-- Danh sách bộ bài -->
+            <section class="pixel-box p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2 border-b-2 border-slate-700 pb-2.5">
+                    <h2 class="pixel-font text-xs text-yellow-300">&gt; DANH SÁCH BỘ BÀI</h2>
+                    <span id="deck-list-count" class="pixel-font text-[10px] text-slate-400">0</span>
                 </div>
-            </form>
-        </div>
+                <div id="deck-list" class="space-y-3.5"></div>
+            </section>
+        </aside>
 
-        <div class="pixel-box p-5 sm:p-6">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-5 border-b-2 border-slate-700 pb-3">
-                <h2 class="pixel-font text-xs sm:text-sm text-yellow-300 leading-relaxed">
-                    &gt; DANH SÁCH CARD
-                </h2>
-                <span id="card-count" class="pixel-font text-[10px] text-cyan-300 bg-[#090d18] border-2 border-slate-700 px-3 py-1.5"></span>
-            </div>
+        <!-- Cột phải: Kiểm tra chuẩn 52 lá & Ma trận 4×13 -->
+        <main class="lg:col-span-8 space-y-6">
+            <!-- Bảng kiểm tra bộ bài đang chọn -->
+            <section class="pixel-box p-5 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-slate-700 pb-4">
+                    <div class="space-y-2 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="pixel-font text-[10px] text-slate-400">BỘ ĐANG XEM:</span>
+                            <span id="selected-deck-badges" class="flex flex-wrap gap-2"></span>
+                        </div>
+                        <h2 id="selected-deck-name" class="pixel-font text-sm sm:text-lg text-yellow-300 break-words leading-relaxed">
+                            —
+                        </h2>
+                        <p id="selected-deck-reason" class="text-xl text-slate-300"></p>
+                    </div>
 
-            <div class="grid md:grid-cols-2 gap-4 mb-6">
-                <input id="card-search" type="search" placeholder="Tìm theo tên card..."
-                    class="pixel-input w-full p-3">
-                <select id="filter-deck" class="pixel-input w-full p-3">
-                    <option value="">Tất cả bộ bài</option>
-                </select>
-            </div>
+                    <div class="pixel-inset px-5 py-3 text-center shrink-0">
+                        <span class="block text-base text-slate-400">Tiến độ chuẩn</span>
+                        <strong id="selected-deck-score" class="pixel-font text-lg sm:text-2xl text-cyan-300">0/52</strong>
+                    </div>
+                </div>
 
-            <div id="card-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
-        </div>
-    </section>
+                <!-- Thanh tiến độ tổng -->
+                <div class="space-y-2">
+                    <div class="pixel-progress" aria-label="Tiến độ hoàn thiện bộ bài 52 lá">
+                        <div id="selected-deck-progress" class="pixel-progress-fill text-cyan-400" style="width: 0%"></div>
+                    </div>
+                    <!-- 4 tộc bài Tây -->
+                    <div id="suit-stats-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1"></div>
+                </div>
+
+                <!-- Nút hành động nhanh -->
+                <div class="flex flex-wrap gap-3 pt-1">
+                    <button type="button" id="set-preset-btn" onclick="setAsBattleDeck()" class="pixel-btn btn-gold px-4 py-3 pixel-font text-[10px]">
+                        ⚔️ ĐẶT LÀM BỘ ĐẤU
+                    </button>
+                    <a id="manage-cards-link" href="card-manager.html" class="pixel-btn btn-blue px-4 py-3 pixel-font text-[10px]">
+                        🃏 QUẢN LÝ LÁ BÀI
+                    </a>
+                    <a href="gacha.html" class="pixel-btn btn-cyan px-4 py-3 pixel-font text-[10px]">
+                        🎲 QUAY GACHA BÙ LÁ
+                    </a>
+                    <a id="go-battle-link" href="index.html" class="pixel-btn btn-battle px-4 py-3 pixel-font text-[10px]">
+                        ▶ VỀ TRANG CHỦ ĐẤU
+                    </a>
+                </div>
+            </section>
+
+            <!-- Cảnh báo lá bài không hợp lệ (nếu có) -->
+            <section id="invalid-cards-panel" class="pixel-box p-5 border-amber-400 space-y-3" hidden>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="pixel-font text-xs text-amber-300">⚠ LÁ BÀI CHƯA HỢP LỆ (CHƯA GÁN TỘC/QUÂN)</h3>
+                    <span id="invalid-cards-count" class="pixel-badge badge-warn">0</span>
+                </div>
+                <p class="text-lg text-slate-300">
+                    Những lá này chưa đúng luật 52 lá bài Tây nên cần gán lại tộc/quân hoặc xóa bỏ.
+                </p>
+                <div id="invalid-cards-list" class="grid sm:grid-cols-2 gap-2.5"></div>
+            </section>
+
+            <!-- Ma trận kiểm tra 52 lá bài Tây -->
+            <section class="pixel-box p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-700 pb-3">
+                    <div>
+                        <h3 class="pixel-font text-xs sm:text-sm text-yellow-300">
+                            &gt; BẢNG KIỂM TRA 52 LÁ TIÊU CHUẨN
+                        </h3>
+                        <p class="text-lg text-slate-400 mt-1">
+                            Bấm ô <span class="text-yellow-300">trống</span> để thêm lá thiếu · Bấm ô <span class="text-emerald-400">đã có</span> để xem/sửa · Ô <span class="text-rose-400">đỏ</span> là trùng lặp.
+                        </p>
+                    </div>
+
+                    <!-- Chú giải màu -->
+                    <div class="flex flex-wrap gap-2 text-base">
+                        <span class="pixel-badge badge-ok">■ ĐÃ CÓ</span>
+                        <span class="pixel-badge badge-info">□ THIẾU</span>
+                        <span class="pixel-badge badge-err">! TRÙNG</span>
+                    </div>
+                </div>
+
+                <!-- Bộ lọc trạng thái ô trong ma trận -->
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Lọc ma trận 52 lá">
+                    <button type="button" class="suit-chip is-active" data-matrix-filter="all" onclick="setMatrixFilter('all')">
+                        TẤT CẢ (52)
+                    </button>
+                    <button type="button" class="suit-chip" data-matrix-filter="missing" onclick="setMatrixFilter('missing')">
+                        CÒN THIẾU (<span id="mf-missing">0</span>)
+                    </button>
+                    <button type="button" class="suit-chip" data-matrix-filter="present" onclick="setMatrixFilter('present')">
+                        ĐÃ CÓ (<span id="mf-present">0</span>)
+                    </button>
+                    <button type="button" class="suit-chip" data-matrix-filter="duplicate" onclick="setMatrixFilter('duplicate')">
+                        TRÙNG LẶP (<span id="mf-dup">0</span>)
+                    </button>
+                </div>
+
+                <!-- Lưới 4 × 13 -->
+                <div class="matrix-wrap">
+                    <div id="deck-matrix" class="space-y-2.5"></div>
+                </div>
+            </section>
+        </main>
+    </div>
 </div>
 
 <script src="./js/meme-storage.js"></script>
 <script src="./js/save-manager.js"></script>
 <script src="./js/gacha-data.js"></script>
+<script src="./js/card-effects-data.js"></script>
 <script src="./js/gacha-utils.js"></script>
 <script src="./js/card-ui.js"></script>
 <script src="./js/gacha-deck.js"></script>
-<script src="./js/gacha-card.js"></script>
-<script src="./js/gacha-render.js"></script>
 </body>
 </html>

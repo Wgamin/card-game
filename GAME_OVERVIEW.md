@@ -134,6 +134,9 @@ Kết quả:
 - Bấm card trên sân để thu nó về tay.
 - Bấm **Kết thúc lượt** để bắt đầu đối đầu.
 - Card ở cùng ô đối đầu theo thứ tự từ ô 1 đến ô 5.
+- Khi quái tấn công card đồng minh cùng ô, tính `Điểm quái - Điểm card đồng minh`.
+- Nếu kết quả bằng 0 hoặc âm, card đồng minh về 0 Điểm và xuống mộ.
+- Card đồng minh vẫn phản kích quái theo Điểm tấn công của chính nó.
 - Card còn Điểm được giữ lại trên sân.
 - Card hết Điểm được đưa vào mộ của phe đó.
 - Card trong mộ không được rút lại hoặc tạo lại trong các vòng sau.
@@ -142,9 +145,12 @@ Kết quả:
 
 ### Bộ rút
 
-- Mỗi ván mới bắt đầu bằng đúng **52 lá** từ bộ bài sẵn đã chọn.
-- Bộ bài sẵn phải có đúng 52 lá; nếu không, trận không được tạo.
-- Khi bắt đầu trận, 52 card trong bộ bài sẵn được xáo và đưa vào bộ rút.
+- Mỗi bộ bài chỉ được chứa tối đa **52 lá**.
+- Bộ bài Tây dùng đúng 4 tộc: Cơ, Rô, Chuồn, Bích; mỗi tộc có 13 quân.
+- Điểm quân bài: Át = 1, 2–10 theo số, J/Q/K = 11.
+- Không được có hai lá trùng cùng tộc và cùng quân trong một bộ bài.
+- Mặt card tiêu chuẩn chỉ hiển thị điểm và logo tộc; tên quân trùng lặp được bỏ.
+- Khi bắt đầu trận, card trong bộ bài sẵn được xáo và đưa vào bộ rút.
 - Mỗi lượt rút tối đa 5 lá.
 - Số lá còn trong bộ rút được hiển thị trên giao diện.
 
@@ -184,53 +190,64 @@ Card trong mộ:
 
 ## 8. Hiệu ứng card
 
-Mỗi card có thể có một hiệu ứng theo cấu trúc:
+Mỗi card có thể có một hiệu ứng theo cấu trúc 5 thành phần:
 
 ```text
-Điều kiện kích hoạt → Giá trị trả về + Giá trị
+[Thời điểm] + [Điều kiện boolean] → [Hành động + Giá trị] + [Phạm vi] + [Giới hạn]
 ```
 
-### Điều kiện kích hoạt
+### Thời điểm
 
-- `on_attack`: kích hoạt khi card tấn công.
-- `on_survive`: kích hoạt khi card còn sống sau đối đầu.
+- `on_play`: ngay khi đặt lá lên sân.
+- `on_ally_play`: khi đồng minh khác được đặt lên sân.
+- `on_turn_start`: đầu lượt.
+- `before_attack`: trước khi tấn công.
+- `after_attack`: sau khi tấn công.
+- `on_defend`: khi chặn đòn.
+- `after_defend`: khi hết lượt phòng thủ.
+- `on_death`: khi lá về 0 Điểm trước khi vào mộ.
 
-### Giá trị trả về
+### Toán tử logic
 
-- `gain_points`: tăng Điểm của lá bài.
-- `heal_hp`: hồi HP của chủ lá bài.
+- `AND`: tất cả điều kiện đúng.
+- `OR`: ít nhất một điều kiện đúng.
+- `XOR`: đúng một điều kiện.
+- `NOT`: phủ định đúng một điều kiện.
+- `negate`: phủ định riêng một điều kiện.
+- So sánh: `==`, `!=`, `>`, `>=`, `<`, `<=`.
 
-### Giá trị
+### Hành động
 
-- Là số nguyên từ 1 đến 5.
+- `buff_self`: tăng Điểm bản thân.
+- `buff_ally`: tăng Điểm đồng minh theo phạm vi.
+- `steal_points`: đánh cắp Điểm từ mục tiêu.
+- `damage`: gây sát thương theo phạm vi.
+- `aoe_damage`: gây sát thương toàn bộ kẻ địch.
+- `heal_player`: hồi HP chủ bài.
 
-### Ví dụ
+### Ví dụ chặt chẽ
 
 ```json
 {
-  "trigger": "on_attack",
-  "result": "gain_points",
-  "value": 2
+  "id": "fx_play_buff_same_suit",
+  "when": ["on_play"],
+  "logicOp": "AND",
+  "conditions": [
+    { "type": "same_suit_on_board", "cmp": ">=", "value": 1 }
+  ],
+  "action": "buff_ally",
+  "scope": "ally_same_suit",
+  "value": 1,
+  "limit": "once_per_turn"
 }
 ```
 
 Card này sẽ:
 
-1. Kích hoạt khi tấn công.
-2. Tăng 2 Điểm cho chính card.
-
-```json
-{
-  "trigger": "on_survive",
-  "result": "heal_hp",
-  "value": 3
-}
-```
-
-Card này sẽ:
-
-1. Kích hoạt nếu card còn sống sau đối đầu.
-2. Hồi 3 HP cho chủ card.
+1. Chỉ kích hoạt ngay khi đặt lên sân.
+2. Kiểm tra trên sân có ít nhất một lá đồng chất.
+3. Tăng 1 Điểm cho đồng minh cùng tộc.
+4. Chỉ kích hoạt tối đa một lần mỗi lượt.
 
 Hiệu ứng được áp dụng cho cả card người chơi và quái.
 
@@ -270,9 +287,13 @@ Card được lưu theo cấu trúc:
   "score": 7,
   "image": "data:image/webp;base64,...",
   "effect": {
-    "trigger": "on_attack",
-    "result": "gain_points",
-    "value": 2
+    "when": ["before_attack"],
+    "logicOp": "AND",
+    "conditions": [],
+    "action": "buff_self",
+    "scope": "self",
+    "value": 2,
+    "limit": "once_per_turn"
   }
 }
 ```

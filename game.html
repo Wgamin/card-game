@@ -10,15 +10,24 @@
 </head>
 <body>
 <div class="me panel"><div class="row2"><span>Người chơi</span><span><span id="player-hp">20</span>/20</span></div><div class="hpbar"><i id="hp-fill"></i></div></div>
-<div class="banner">Lượt <span id="turn-count">1</span><small>Vòng quái <span id="wave-count">1</span>/<span id="wave-total">1</span> · Ván <span id="match-count">1</span></small></div>
+<div class="banner is-attack">
+  Lượt <span id="turn-count">1</span> · <span id="turn-role" class="turn-role-badge is-attack">⚔️ TẤN CÔNG</span>
+  <small><span id="turn-role-sub">Bạn công · Quái thủ</span> · Vòng quái <span id="wave-count">1</span>/<span id="wave-total">1</span> · Ván <span id="match-count">1</span></small>
+</div>
 <aside class="side">
-  <div class="panel"><b>Luật sân đấu</b><br>Hai hàng có 5 ô đối diện nhau.<br>Quân chỉ tấn công quân ở cùng ô.<br>Ô đối diện trống thì bỏ qua, không đánh vào HP.<br>Hai phe lần lượt tấn công và phản công.</div>
-  <button id="fight-btn" onclick="startBattle()" title="Phím cách">Bắt đầu<br>giao tranh</button>
+  <div class="panel"><b>Luật lượt đấu</b><br>⚔️ <b>Tấn công</b>: bạn công, quái thủ.<br>🛡️ <b>Phòng thủ</b>: quái công, bạn chặn (ô trống mất HP).<br>Đối kháng trừ Điểm đồng thời:<br>A(10) gặp B(5) → A còn 5, B vào mộ.<br>Bộ rút còn: <b id="deck-count">0</b> lá</div>
+  <button id="fight-btn" class="mode-attack" onclick="startBattle()" title="Phím cách">⚔️<br>TẤN CÔNG</button>
   <button class="panel graveyard-button" onclick="openGraveyard('player')">
     <b>Mộ bạn:</b> <span id="player-graveyard">0 lá</span>
   </button>
   <button class="panel graveyard-button" onclick="openGraveyard('enemy')">
     <b>Mộ quái:</b> <span id="enemy-graveyard">0 lá</span>
+  </button>
+  <button class="panel graveyard-button history-open-btn" onclick="BattleHistory.openModal()">
+    <b>📜 Lịch sử:</b> <span id="history-count">0</span>
+  </button>
+  <button id="settings-open-btn" class="panel graveyard-button settings-open-btn" onclick="GameSettings.openModal()">
+    <b>⚙️ Cài đặt</b> <span id="settings-summary">⚡</span>
   </button>
 </aside>
 <main class="table">
@@ -28,9 +37,7 @@
 </main>
 <aside class="order panel"><b>Thứ tự quái đánh</b><ol id="order-list"></ol><button onclick="startGame()" class="panel">Chơi lại</button><a href="index.html" class="panel">Trang chủ</a></aside>
 <footer class="dock">
-  <button id="draw-btn" class="pile" onclick="redraw()">Đổi bài<strong id="deck-count">0</strong></button>
   <div id="player-hand"></div>
-  <div class="pile">Bài bỏ<strong id="discard-count">0</strong></div>
 </footer>
 
 <div id="graveyard-modal" class="graveyard-modal" hidden>
@@ -43,8 +50,75 @@
   </section>
 </div>
 
+<div id="history-modal" class="graveyard-modal" hidden onclick="if(event.target.id==='history-modal') BattleHistory.closeModal()">
+  <section class="graveyard-dialog history-dialog" role="dialog" aria-modal="true" aria-labelledby="history-title">
+    <div class="graveyard-header">
+      <h2 id="history-title">📜 Lịch sử trận đấu</h2>
+      <button type="button" onclick="BattleHistory.closeModal()" aria-label="Đóng">X</button>
+    </div>
+    <div id="history-stats" class="history-stats"></div>
+    <div class="history-filters" role="group" aria-label="Lọc lịch sử">
+      <button type="button" class="history-chip is-active" data-history-filter="all" onclick="BattleHistory.setFilter('all')">Tất cả</button>
+      <button type="button" class="history-chip" data-history-filter="combat" onclick="BattleHistory.setFilter('combat')">Tấn công</button>
+      <button type="button" class="history-chip" data-history-filter="effect" onclick="BattleHistory.setFilter('effect')">Hiệu ứng</button>
+      <button type="button" class="history-chip" data-history-filter="death" onclick="BattleHistory.setFilter('death')">Tử trận</button>
+      <button type="button" class="history-chip" data-history-filter="board" onclick="BattleHistory.setFilter('board')">Xếp bài</button>
+      <button type="button" class="history-chip" data-history-filter="progress" onclick="BattleHistory.setFilter('progress')">Vòng/Lượt</button>
+    </div>
+    <div id="history-list" class="history-list"></div>
+  </section>
+</div>
+
+<div id="settings-modal" class="graveyard-modal" hidden onclick="if(event.target.id==='settings-modal') GameSettings.closeModal()">
+  <section class="graveyard-dialog settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="graveyard-header">
+      <h2 id="settings-title">⚙️ Cài đặt trận đấu</h2>
+      <button type="button" onclick="GameSettings.closeModal()" aria-label="Đóng">X</button>
+    </div>
+
+    <div class="settings-section">
+      <label class="settings-label">🔊 Âm thanh</label>
+      <div class="settings-sound-row">
+        <button id="setting-mute-btn" type="button" class="settings-toggle" onclick="GameSettings.toggleMute()">
+          🔊 Đang bật
+        </button>
+        <button type="button" class="settings-chip" onclick="GameSettings.testSound()">
+          🔔 Thử âm
+        </button>
+      </div>
+      <div class="settings-volume-row">
+        <span>Âm lượng</span>
+        <input id="setting-volume" type="range" min="0" max="100" value="80" oninput="GameSettings.setVolume(this.value)">
+        <strong id="setting-volume-label">80%</strong>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <label class="settings-label">⏩ Tốc độ hiệu ứng &amp; trận đấu</label>
+      <div class="settings-speed-grid" role="group" aria-label="Chọn tốc độ trận đấu">
+        <button type="button" class="settings-speed-btn" data-speed="slow" onclick="GameSettings.setSpeed('slow')">
+          <strong>🐢 CHẬM</strong>
+          <span>1.85× thời gian</span>
+        </button>
+        <button type="button" class="settings-speed-btn" data-speed="normal" onclick="GameSettings.setSpeed('normal')">
+          <strong>⚖️ TRUNG</strong>
+          <span>1.35× thời gian</span>
+        </button>
+        <button type="button" class="settings-speed-btn" data-speed="fast" onclick="GameSettings.setSpeed('fast')">
+          <strong>⚡ NHANH</strong>
+          <span>1.0× hiện tại</span>
+        </button>
+      </div>
+      <p id="setting-speed-desc" class="settings-desc"></p>
+    </div>
+  </section>
+</div>
+
 <script src="./js/meme-storage.js"></script>
 <script src="./js/save-manager.js"></script>
+<script src="./js/card-effects-data.js"></script>
+<script src="./js/gacha-utils.js"></script>
+<script src="./js/battle-history.js"></script>
 <script src="./js/game-core.js"></script>
 <script src="./js/card-ui.js"></script>
 <script src="./js/battle-save.js"></script>

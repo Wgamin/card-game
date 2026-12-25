@@ -8,9 +8,10 @@ window.BattleSave = (() => {
         const pending = MemeStorage.getPendingBet();
         if (!pending || isGameOver || document.getElementById('fight-btn').disabled) return;
         const state = {
-            runId: pending.runId, playerHp, wave, turn, redrawUsed,
+            runId: pending.runId, playerHp, wave, turn, turnRole,
             playerSlots, enemySlots, playerHand, drawPile, discardPile,
-            playerGraveyard, enemyGraveyard, dead: [...graveyardKeys]
+            playerGraveyard, enemyGraveyard, dead: [...graveyardKeys],
+            history: typeof BattleHistory !== 'undefined' ? BattleHistory.exportState() : []
         };
         try {
             localStorage.setItem(KEY, JSON.stringify(state, (k, v) => k === 'image' ? undefined : v));
@@ -29,19 +30,23 @@ window.BattleSave = (() => {
     function restore(state) {
         if (!state) return;
         const withImage = c => c && { ...c, image: cards.find(x => cardKey(x) === cardKey(c))?.image || '' };
-        ({ playerHp, wave, turn, redrawUsed } = state);
+        ({ playerHp, wave, turn } = state);
+        turnRole = state.turnRole === 'defend' ? 'defend' : 'attack';
         [playerSlots, enemySlots, playerHand, drawPile, discardPile, playerGraveyard, enemyGraveyard] =
             PILES.map(k => state[k].map(withImage));
+        enemySlots.forEach(e => { if (e && typeof syncEnemyPoints === 'function') syncEnemyPoints(e); });
         graveyardKeys.clear();
         state.dead.forEach(k => graveyardKeys.add(k));
+        if (typeof BattleHistory !== 'undefined' && Array.isArray(state.history)) {
+            BattleHistory.importState(state.history);
+        }
         renderHand();
         updateUI();
         setLog('Đã tiếp tục trận đang chơi dở.');
     }
 
-    const oldUpdate = updateUI, oldRedraw = redraw;
+    const oldUpdate = updateUI;
     updateUI = function () { oldUpdate(); write(); };
-    redraw = function () { oldRedraw(); write(); };
 
     return { read, restore };
 })();

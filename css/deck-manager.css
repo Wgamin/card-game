@@ -1,0 +1,613 @@
+:root {
+    --pixel-bg: #0b0e1a;
+    --pixel-panel: #141a2e;
+    --pixel-panel-dark: #0d1221;
+    --pixel-deep: #070a14;
+    --pixel-border: #e2e8f0;
+    --pixel-muted: #64748b;
+    --pixel-gold: #ffd13b;
+    --pixel-cyan: #38f2ff;
+    --pixel-green: #22c55e;
+    --pixel-emerald-dark: #052e16;
+    --pixel-rose: #ff3b5c;
+    --pixel-amber: #f59e0b;
+    --pixel-blue: #3b82f6;
+    --pixel-slate: #334155;
+    --suit-red: #ff4d6d;
+    --suit-dark: #cbd5e1;
+}
+
+* {
+    box-sizing: border-box;
+    image-rendering: pixelated;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'VT323', monospace;
+    background-color: var(--pixel-bg);
+    background-image:
+        linear-gradient(to right, rgba(56, 242, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 242, 255, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(255, 209, 59, 0.13), transparent 52%),
+        radial-gradient(circle at 85% 90%, rgba(56, 242, 255, 0.08), transparent 45%);
+    background-size: 24px 24px, 24px 24px, 100% 100%, 100% 100%;
+    color: #f1f5f9;
+    min-height: 100vh;
+    margin: 0;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Scanline CRT nhẹ */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.15) 3px,
+        rgba(0, 0, 0, 0.15) 4px
+    );
+    z-index: 50;
+}
+
+.pixel-font {
+    font-family: 'Press Start 2P', monospace;
+}
+
+.pixel-box {
+    background-color: var(--pixel-panel);
+    border: 4px solid var(--pixel-border);
+    border-radius: 0;
+    box-shadow:
+        inset -4px -4px 0px #090c16,
+        inset 4px 4px 0px rgba(255, 255, 255, 0.14),
+        0 0 0 4px #05070e,
+        0 10px 0 4px rgba(0, 0, 0, 0.58);
+}
+
+.pixel-inset {
+    background-color: var(--pixel-panel-dark);
+    border: 3px solid #334155;
+    border-radius: 0;
+    box-shadow: inset 3px 3px 0px #05070e;
+}
+
+.pixel-card-surface {
+    background-color: #0e1425;
+    border: 3px solid #475569;
+    border-radius: 0;
+    box-shadow:
+        inset -3px -3px 0 #070a14,
+        inset 2px 2px 0 rgba(255, 255, 255, 0.08),
+        0 4px 0 #05070e;
+}
+
+.pixel-input {
+    background-color: var(--pixel-deep);
+    border: 3px solid #475569;
+    border-radius: 0;
+    box-shadow: inset 3px 3px 0px #030409;
+    color: #f8fafc;
+    font-family: 'VT323', monospace;
+    font-size: 1.3rem;
+    outline: none;
+    transition: border-color 0.08s steps(2);
+}
+
+.pixel-input:focus {
+    border-color: var(--pixel-gold);
+}
+
+select.pixel-input {
+    cursor: pointer;
+}
+
+/* Nút bấm pixel có độ lún */
+.pixel-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border: 3px solid #f8fafc;
+    border-radius: 0;
+    box-shadow:
+        inset -3px -3px 0px rgba(0, 0, 0, 0.45),
+        inset 3px 3px 0px rgba(255, 255, 255, 0.25),
+        0 4px 0px #05070e;
+    transition: transform 0.06s steps(2), box-shadow 0.06s steps(2), filter 0.08s steps(2);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.pixel-btn:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow:
+        inset -3px -3px 0px rgba(0, 0, 0, 0.45),
+        inset 3px 3px 0px rgba(255, 255, 255, 0.35),
+        0 5px 0px #05070e;
+}
+
+.pixel-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow:
+        inset -2px -2px 0px rgba(0, 0, 0, 0.45),
+        0 1px 0px #05070e;
+}
+
+.pixel-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    filter: grayscale(0.6);
+}
+
+.btn-green { background-color: #16a34a; color: #ffffff; }
+.btn-blue { background-color: #2563eb; color: #ffffff; }
+.btn-red { background-color: #dc2626; color: #ffffff; }
+.btn-slate { background-color: #334155; color: #f1f5f9; }
+.btn-gold { background-color: #eab308; color: #090d16; }
+.btn-cyan { background-color: #0891b2; color: #ecfeff; }
+.btn-battle { background: linear-gradient(180deg, #ef4444 0%, #b45309 100%); color: #fff; }
+
+/* Navigation tabs kiểu game arcade */
+.pixel-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.pixel-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.9rem;
+    border: 3px solid #475569;
+    background: #0d1221;
+    color: #cbd5e1;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    text-decoration: none;
+    box-shadow: 0 3px 0 #05070e;
+    transition: transform 0.06s steps(2), border-color 0.08s steps(2), color 0.08s steps(2);
+}
+
+.pixel-tab:hover {
+    border-color: var(--pixel-cyan);
+    color: var(--pixel-cyan);
+    transform: translateY(-1px);
+}
+
+.pixel-tab.is-active {
+    background: var(--pixel-gold);
+    border-color: #fff;
+    color: #090d16;
+    box-shadow:
+        inset -2px -2px 0 rgba(0, 0, 0, 0.28),
+        inset 2px 2px 0 rgba(255, 255, 255, 0.5),
+        0 3px 0 #05070e;
+}
+
+/* Badge trạng thái pixel */
+.pixel-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.55rem;
+    border: 2px solid currentColor;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.badge-ok {
+    color: #4ade80;
+    background: rgba(20, 83, 45, 0.55);
+}
+
+.badge-warn {
+    color: #facc15;
+    background: rgba(113, 63, 18, 0.55);
+}
+
+.badge-err {
+    color: #fb7185;
+    background: rgba(136, 19, 55, 0.55);
+}
+
+.badge-info {
+    color: #38f2ff;
+    background: rgba(8, 51, 68, 0.65);
+}
+
+.badge-preset {
+    color: #090d16;
+    background: var(--pixel-gold);
+    border-color: #fef08a;
+}
+
+/* Thanh tiến độ pixel (dạng block) */
+.pixel-progress {
+    position: relative;
+    height: 18px;
+    background: #070a14;
+    border: 3px solid #475569;
+    box-shadow: inset 2px 2px 0 #030409;
+    overflow: hidden;
+}
+
+.pixel-progress-fill {
+    height: 100%;
+    background: repeating-linear-gradient(
+        to right,
+        currentColor 0px,
+        currentColor 8px,
+        rgba(0, 0, 0, 0.22) 8px,
+        rgba(0, 0, 0, 0.22) 10px
+    );
+    transition: width 0.2s steps(10);
+}
+
+/* Deck item card */
+.deck-item {
+    position: relative;
+    padding: 1rem;
+    background: #0e1425;
+    border: 3px solid #475569;
+    box-shadow:
+        inset -3px -3px 0 #070a14,
+        inset 2px 2px 0 rgba(255, 255, 255, 0.08),
+        0 4px 0 #05070e;
+    transition: transform 0.06s steps(2), border-color 0.08s steps(2);
+    cursor: pointer;
+}
+
+.deck-item:hover {
+    border-color: #94a3b8;
+    transform: translateY(-2px);
+}
+
+.deck-item.is-selected {
+    border-color: var(--pixel-cyan);
+    background: #101b33;
+    box-shadow:
+        inset -3px -3px 0 #070a14,
+        inset 2px 2px 0 rgba(56, 242, 255, 0.18),
+        0 0 0 2px #05070e,
+        0 6px 0 #05070e;
+}
+
+.deck-item.is-preset {
+    border-color: var(--pixel-gold);
+}
+
+/* Ma trận 52 lá chuẩn 4 x 13 */
+.matrix-wrap {
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.suit-row {
+    display: grid;
+    grid-template-columns: 104px repeat(13, minmax(46px, 1fr));
+    gap: 6px;
+    align-items: stretch;
+    min-width: 790px;
+}
+
+.suit-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 4px;
+    background: #090d18;
+    border: 3px solid #334155;
+    text-align: center;
+}
+
+.suit-header.suit-red {
+    color: var(--suit-red);
+    border-color: rgba(255, 77, 109, 0.5);
+}
+
+.suit-header.suit-dark {
+    color: var(--suit-dark);
+    border-color: rgba(148, 163, 184, 0.5);
+}
+
+.suit-header.suit-complete {
+    border-color: #22c55e;
+    background: rgba(20, 83, 45, 0.35);
+}
+
+.slot-cell {
+    position: relative;
+    min-height: 62px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border: 2px solid #334155;
+    background: #070a14;
+    color: #475569;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.06s steps(2), border-color 0.08s steps(2), filter 0.08s steps(2);
+}
+
+.slot-cell:hover {
+    transform: translateY(-2px);
+    z-index: 2;
+}
+
+.slot-cell.is-missing {
+    border-style: dashed;
+    border-color: #334155;
+    color: #64748b;
+}
+
+.slot-cell.is-missing:hover {
+    border-color: var(--pixel-gold);
+    color: var(--pixel-gold);
+    background: rgba(234, 179, 8, 0.12);
+}
+
+.slot-cell.is-present {
+    border-style: solid;
+    border-color: #22c55e;
+    background: linear-gradient(180deg, #16322b 0%, #0d1f1c 100%);
+    color: #f8fafc;
+    box-shadow: 0 3px 0 #05070e;
+}
+
+.slot-cell.is-present.suit-red .slot-rank-suit {
+    color: #ff6b81;
+}
+
+.slot-cell.is-present.suit-dark .slot-rank-suit {
+    color: #e2e8f0;
+}
+
+.slot-cell.is-duplicate {
+    border-style: solid;
+    border-color: var(--pixel-rose);
+    background: linear-gradient(180deg, #3b1322 0%, #1e0a12 100%);
+    color: #fecdd3;
+    box-shadow: 0 3px 0 #05070e;
+}
+
+.slot-cell .slot-sub {
+    font-family: 'VT323', monospace;
+    font-size: 14px;
+    line-height: 1;
+    color: #94a3b8;
+}
+
+.slot-cell.is-present .slot-sub {
+    color: #38f2ff;
+}
+
+.slot-cell.is-duplicate .slot-sub {
+    color: #fda4af;
+}
+
+.slot-cell .slot-fx-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 7px;
+    height: 7px;
+    background: #c084fc;
+    border: 1px solid #fff;
+}
+
+.slot-cell .slot-dup-badge {
+    position: absolute;
+    top: -6px;
+    left: -4px;
+    padding: 1px 3px;
+    background: var(--pixel-rose);
+    color: #fff;
+    border: 1px solid #fff;
+    font-size: 7px;
+}
+
+.slot-cell .slot-plus {
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    line-height: 1;
+    opacity: 0.7;
+}
+
+/* Lưới card trong trang quản lý lá bài */
+.card-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem;
+    background: #0d1324;
+    border: 3px solid #334155;
+    box-shadow:
+        inset -3px -3px 0 #070a14,
+        0 4px 0 #05070e;
+    transition: border-color 0.08s steps(2), transform 0.06s steps(2);
+}
+
+.card-tile:hover {
+    border-color: var(--pixel-cyan);
+    transform: translateY(-2px);
+}
+
+.card-tile.is-invalid {
+    border-color: var(--pixel-amber);
+}
+
+.card-tile.is-dup {
+    border-color: var(--pixel-rose);
+}
+
+.card-tile .game-card {
+    width: 152px;
+}
+
+/* Suit chip filter */
+.suit-chip {
+    padding: 0.45rem 0.75rem;
+    border: 3px solid #475569;
+    background: #090d18;
+    color: #cbd5e1;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #05070e;
+}
+
+.suit-chip:hover {
+    border-color: var(--pixel-cyan);
+}
+
+.suit-chip.is-active {
+    border-color: var(--pixel-gold);
+    background: #1f2937;
+    color: var(--pixel-gold);
+}
+
+.suit-chip.chip-red.is-active {
+    color: var(--suit-red);
+    border-color: var(--suit-red);
+}
+
+/* File input pixel */
+input[type="file"].pixel-file::file-selector-button {
+    font-family: 'VT323', monospace;
+    font-size: 1.15rem;
+    background: #1e293b;
+    color: #f8fafc;
+    border: 2px solid #94a3b8;
+    box-shadow: 0 2px 0 #05070e;
+    padding: 4px 12px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+input[type="file"].pixel-file::file-selector-button:hover {
+    border-color: var(--pixel-cyan);
+    color: var(--pixel-cyan);
+}
+
+/* Toast thông báo pixel */
+.pixel-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 150;
+    max-width: min(420px, calc(100vw - 40px));
+    padding: 0.85rem 1.1rem;
+    background: #0d1221;
+    border: 4px solid var(--pixel-gold);
+    color: #f8fafc;
+    font-size: 1.25rem;
+    box-shadow: 6px 6px 0 #05070e;
+    pointer-events: none;
+    animation: toastIn 0.14s steps(3);
+}
+
+.pixel-toast.is-ok { border-color: #22c55e; color: #bbf7d0; }
+.pixel-toast.is-err { border-color: var(--pixel-rose); color: #fecdd3; }
+
+@keyframes toastIn {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Blink cursor */
+@keyframes pixelBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.25; }
+}
+
+.pixel-blink {
+    animation: pixelBlink 1.2s steps(1) infinite;
+}
+
+/* Modal pixel đơn giản cho xác nhận / hướng dẫn */
+.pixel-modal-backdrop[hidden] {
+    display: none !important;
+}
+
+.pixel-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(2, 6, 23, 0.86);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.pixel-modal {
+    width: min(560px, 95vw);
+    max-height: 90vh;
+    overflow: auto;
+}
+
+/* Scrollbar pixel nhẹ */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #070a14;
+    border: 1px solid #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border: 2px solid #070a14;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* Override button card-detail trên nền pixel */
+.game-card .suit-badge {
+    border-radius: 0;
+}
+
+/* Preview card ở trang card-manager */
+.preview-stage {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(56, 242, 255, 0.14), transparent 65%),
+        #070a14;
+    border: 3px dashed #475569;
+}
+
+.preview-stage .game-card {
+    width: 170px;
+}

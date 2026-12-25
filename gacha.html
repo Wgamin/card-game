@@ -20,9 +20,14 @@
         <h1 class="pixel-font text-sm sm:text-lg text-yellow-300 drop-shadow-[0_3px_0_#78350f] text-center">
             ✨ GACHA - QUAY THẺ
         </h1>
-        <a href="deck-manager.html" class="pixel-btn bg-blue-600 text-white px-4 py-2.5 pixel-font text-[10px] sm:text-xs">
-            QUẢN LÝ BỘ BÀI/CARD
-        </a>
+        <div class="flex flex-wrap gap-2">
+            <a href="deck-manager.html" class="pixel-btn bg-blue-600 text-white px-3 py-2.5 pixel-font text-[10px]">
+                📚 BỘ BÀI
+            </a>
+            <a href="card-manager.html" class="pixel-btn bg-cyan-600 text-white px-3 py-2.5 pixel-font text-[10px]">
+                🃏 LÁ BÀI
+            </a>
+        </div>
     </header>
 
     <section class="max-w-lg mx-auto pixel-box p-6 sm:p-7 text-center space-y-5">
@@ -39,9 +44,14 @@
             </span>
         </div>
 
-        <div class="text-left">
-            <label for="gacha-deck" class="block text-xl text-slate-300 mb-1.5">Bộ bài nhận card:</label>
-            <select id="gacha-deck" class="pixel-select w-full p-3"></select>
+        <div class="pixel-inset p-3.5 text-left space-y-1.5 border-2 border-cyan-500/70">
+            <p class="pixel-font text-[10px] text-cyan-300">📦 NƠI NHẬN LÁ BÀI</p>
+            <p class="text-xl text-slate-200 leading-snug">
+                Mặc định lá bài quay được sẽ về <strong class="text-yellow-300">Kho Lá Bài</strong> (chưa gán bộ bài). Hiện có <strong id="gacha-pool-count" class="text-cyan-300">0</strong> lá chờ phân bổ.
+            </p>
+            <a href="card-manager.html?deck=__unassigned__" class="inline-block text-lg text-yellow-300 underline mt-1">
+                → Mở Kho Lá Bài để gán vào bộ bài
+            </a>
         </div>
 
         <div id="gacha-result" class="min-h-[320px] flex items-center justify-center">
@@ -61,6 +71,7 @@
 <script src="./js/meme-storage.js"></script>
 <script src="./js/save-manager.js"></script>
 <script src="./js/gacha-data.js"></script>
+<script src="./js/card-effects-data.js"></script>
 <script src="./js/gacha-utils.js"></script>
 <script src="./js/card-ui.js"></script>
 <script src="./js/gacha-gacha.js"></script>

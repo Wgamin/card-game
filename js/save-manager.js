@@ -12,6 +12,7 @@
     };
     const writeIndex = idx => localStorage.setItem(INDEX, JSON.stringify(idx));
     const newId = () => `${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
+    const STARTER_CARD_COUNT = 52;
 
     function db(mode, run) {
         return new Promise((resolve, reject) => {
@@ -97,12 +98,68 @@
         return entry.id;
     }
 
-    // Ván mới: giữ card và bộ bài, đặt lại meme và tiến trình
+    function starterData() {
+        const deckId = newId();
+        const suits = [
+            { id: 'hearts', label: '♥' },
+            { id: 'diamonds', label: '♦' },
+            { id: 'clubs', label: '♣' },
+            { id: 'spades', label: '♠' }
+        ];
+        const ranks = [
+            { id: 'A', label: 'A', score: 1 },
+            ...Array.from({ length: 9 }, (_, i) => ({
+                id: String(i + 2),
+                label: String(i + 2),
+                score: i + 2
+            })),
+            { id: 'J', label: 'J', score: 11 },
+            { id: 'Q', label: 'Q', score: 11 },
+            { id: 'K', label: 'K', score: 11 }
+        ];
+        const registryEffects = window.CARD_EFFECTS_REGISTRY?.effects;
+        const effectIds = Array.isArray(registryEffects)
+            ? registryEffects.map(effect => effect?.id).filter(Boolean)
+            : [];
+        const fallbackEffectIds = [
+            'fx_play_buff_same_suit',
+            'fx_play_or_def_buff_left',
+            'fx_ally_play_buff_self',
+            'fx_turn_start_heal_low_hp',
+            'fx_before_atk_steal_front',
+            'fx_before_atk_buff_revenge_or_suit',
+            'fx_after_atk_aoe_2',
+            'fx_after_atk_or_def_steal_2',
+            'fx_defend_buff_self_no_ally',
+            'fx_after_def_buff_same_suit',
+            'fx_death_aoe_1',
+            'fx_death_heal_2'
+        ];
+        const availableEffectIds = effectIds.length ? effectIds : fallbackEffectIds;
+        const cards = suits.flatMap(suit => ranks.map(rank => ({
+            id: newId(),
+            name: `${rank.label} ${suit.label}`,
+            score: rank.score,
+            suit: suit.id,
+            rank: rank.id,
+            image: getRandomCardImage(),
+            deckId,
+            effect: availableEffectIds[Math.floor(Math.random() * availableEffectIds.length)]
+        })));
+        cards.sort(() => Math.random() - 0.5);
+
+        return {
+            meme_balance: '0',
+            gacha_cards: JSON.stringify(cards),
+            gacha_decks: JSON.stringify([{ id: deckId, name: 'Bộ bài khởi đầu' }]),
+            selected_deck_id: String(deckId),
+            preset_deck_id: String(deckId)
+        };
+    }
+
+    // Save mới: tạo bộ bài khởi đầu có 52 card ngẫu nhiên và đặt lại tiến trình.
     function create(name) {
-        const current = snapshot();
-        const data = { meme_balance: '0' };
-        ['gacha_cards', 'gacha_decks', 'selected_deck_id', 'preset_deck_id']
-            .forEach(k => { if (current[k] !== undefined) data[k] = current[k]; });
+        const data = starterData();
         return addSlot(name, data).then(activate);
     }
 
@@ -155,7 +212,13 @@
             const decks = Array.isArray(json.decks) && json.decks.length
                 ? json.decks
                 : [{ id: cards[0]?.deckId || Date.now(), name: 'Bộ bài mặc định' }];
-            cards.forEach(c => { if (!decks.some(d => String(d.id) === String(c.deckId))) c.deckId = decks[0].id; });
+            cards.forEach(c => {
+                if (c.deckId === undefined || c.deckId === null || c.deckId === '') {
+                    c.deckId = '';
+                    return;
+                }
+                if (!decks.some(d => String(d.id) === String(c.deckId))) c.deckId = '';
+            });
             data = {
                 gacha_cards: JSON.stringify(cards),
                 gacha_decks: JSON.stringify(decks),
@@ -165,6 +228,30 @@
             if (json.run_stake_state) data.run_stake_state = JSON.stringify(json.run_stake_state);
         }
         if (!Array.isArray(JSON.parse(data.gacha_cards || '[]'))) throw new Error('Danh sách card không hợp lệ.');
+        const importedCards = JSON.parse(data.gacha_cards || '[]');
+        const validSuits = ['hearts', 'diamonds', 'clubs', 'spades'];
+        const validRanks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+        const importedDecks = JSON.parse(data.gacha_decks || '[]');
+        if (!Array.isArray(importedDecks)) throw new Error('Danh sách bộ bài không hợp lệ.');
+        if (importedDecks.some(deck =>
+            importedCards.filter(card => String(card.deckId) === String(deck.id)).length > 52
+        )) {
+            throw new Error('Một bộ bài chỉ được chứa tối đa 52 lá.');
+        }
+        if (importedCards.some(card =>
+            !validSuits.includes(card.suit) || !validRanks.includes(card.rank)
+        )) {
+            throw new Error('Card phải thuộc đúng 4 tộc bài Tây và quân bài hợp lệ.');
+        }
+        if (importedDecks.some(deck => {
+            const deckCards = importedCards.filter(card =>
+                String(card.deckId) === String(deck.id)
+            );
+            const keys = deckCards.map(card => `${card.suit}:${card.rank}`);
+            return new Set(keys).size !== keys.length;
+        })) {
+            throw new Error('Một bộ bài có quân bài trùng cùng tộc và cùng cấp.');
+        }
         return addSlot(name.slice(0, 40), data);
     }
 

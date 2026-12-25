@@ -45,9 +45,9 @@
                     </div>
 
                     <div class="bg-[#090d18] border-2 border-slate-700 p-4 text-center">
-                        <p class="text-lg text-slate-400">Số lá bộ bài đã chọn</p>
+                        <p class="text-lg text-slate-400">Số lá chuẩn bộ chọn</p>
                         <span class="pixel-font text-lg sm:text-xl text-yellow-300 block mt-1.5">
-                            <span id="deck-count">0</span> <span class="text-[10px] text-slate-300">LÁ</span>
+                            <span id="deck-count">0</span><span class="text-[10px] text-slate-400">/52</span>
                         </span>
                     </div>
 
@@ -58,6 +58,11 @@
                             <option value="">Đang tải...</option>
                         </select>
                     </div>
+                </div>
+
+                <!-- Trạng thái chuẩn 52 lá -->
+                <div id="deck-readiness" class="border-2 border-slate-700 bg-[#090d18] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-lg">
+                    <span class="text-slate-400">Đang kiểm tra bộ bài 52 lá tiêu chuẩn...</span>
                 </div>
 
                 <!-- Cược meme -->
@@ -111,14 +116,18 @@
                         </span>
                     </button>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <a href="gacha.html"
-                            class="pixel-btn btn-gacha block py-3.5 px-4 pixel-font text-xs text-center">
-                            🎲 QUAY GACHA
+                            class="pixel-btn btn-gacha block py-3.5 px-3 pixel-font text-[10px] text-center">
+                            🎲 GACHA
                         </a>
                         <a href="deck-manager.html"
-                            class="pixel-btn btn-gacha block py-3.5 px-4 pixel-font text-xs text-center">
-                            🧩 QUẢN LÝ BỘ BÀI
+                            class="pixel-btn btn-gacha block py-3.5 px-3 pixel-font text-[10px] text-center">
+                            📚 BỘ BÀI
+                        </a>
+                        <a href="card-manager.html"
+                            class="pixel-btn btn-gacha block py-3.5 px-3 pixel-font text-[10px] text-center">
+                            🃏 LÁ BÀI
                         </a>
                     </div>
                 </section>
@@ -143,6 +152,8 @@
 
     <script src="./js/meme-storage.js"></script>
     <script src="./js/save-manager.js"></script>
+    <script src="./js/card-effects-data.js"></script>
+    <script src="./js/gacha-utils.js"></script>
     <script src="./js/index.js"></script>
     <script src="./js/save-ui.js"></script>
 </body>

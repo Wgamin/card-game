@@ -4,6 +4,7 @@
     function renderAll() {
         renderSelects();
         renderDeckList();
+        renderDeckStatus();
         renderCardList();
     }
 

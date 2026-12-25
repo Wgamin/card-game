@@ -46,6 +46,32 @@
     z-index: 2;
 }
 
+.game-card .suit-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    padding: 0 5px;
+    border: 2px solid #fff;
+    background: #b91c1c;
+    color: #fff;
+    font: 700 12px 'Press Start 2P', monospace;
+    z-index: 2;
+}
+
+.game-card .suit-badge.suit-hearts,
+.game-card .suit-badge.suit-diamonds {
+    background: #b91c1c;
+}
+
+.game-card .suit-badge.suit-clubs,
+.game-card .suit-badge.suit-spades {
+    background: #111827;
+}
+
 .game-card .name {
     padding-top: 5px;
     background: #0d2347e8;

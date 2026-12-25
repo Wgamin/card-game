@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Lá bài - Kho Card Pixel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/card-ui.css">
+    <link rel="stylesheet" href="./css/deck-manager.css">
+</head>
+<body class="text-slate-100 min-h-screen">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 relative z-10 space-y-6">
+
+    <!-- Top Arcade Header -->
+    <header class="pixel-box p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-700 pb-3">
+            <span class="pixel-font text-[10px] text-cyan-300">● CARD WORKSHOP</span>
+            <span class="pixel-font text-[10px] text-slate-300 hidden sm:inline">THÊM · SỬA · XÓA LÁ BÀI</span>
+            <span class="pixel-font text-[10px] text-yellow-300 pixel-blink">MEME: <span id="header-meme">0</span></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <h1 class="pixel-font text-base sm:text-xl text-yellow-300 drop-shadow-[0_3px_0_#78350f]">
+                    QUẢN LÝ LÁ BÀI
+                </h1>
+                <p class="text-xl text-slate-300 mt-1">
+                    Chỉnh sửa hình ảnh, điểm số, hiệu ứng và phân bổ lá vào từng bộ bài chuẩn 52 lá.
+                </p>
+            </div>
+
+            <nav class="pixel-nav" aria-label="Điều hướng chính">
+                <a href="index.html" class="pixel-tab">🏠 TRANG CHỦ</a>
+                <a href="deck-manager.html" class="pixel-tab">📚 BỘ BÀI</a>
+                <a href="card-manager.html" class="pixel-tab is-active" aria-current="page">🃏 LÁ BÀI</a>
+                <a href="gacha.html" class="pixel-tab">🎲 GACHA</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Xưởng tạo / sửa lá bài -->
+    <section class="pixel-box p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-700 pb-3 mb-5">
+            <h2 id="card-form-title" class="pixel-font text-xs sm:text-sm text-yellow-300">
+                &gt; THÊM LÁ BÀI MỚI
+            </h2>
+            <div class="flex flex-wrap items-center gap-2">
+                <span id="slot-availability" class="pixel-badge badge-info">KIỂM TRA Ô BÀI...</span>
+            </div>
+        </div>
+
+        <form id="card-form" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <input type="hidden" id="card-id">
+            <input type="hidden" id="card-image">
+
+            <!-- Cột form -->
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="card-name" class="block text-xl text-slate-300 mb-1">Tên lá bài</label>
+                    <input id="card-name" required maxlength="100" placeholder="Ví dụ: Rồng Cơ A..."
+                        class="pixel-input w-full px-3 py-2.5">
+                </div>
+
+                <div>
+                    <label for="card-deck" class="block text-xl text-slate-300 mb-1">Nơi lưu (Kho / Bộ bài)</label>
+                    <select id="card-deck" class="pixel-input w-full px-3 py-2.5"></select>
+                </div>
+
+                <div>
+                    <label for="card-suit" class="block text-xl text-slate-300 mb-1">Tộc bài Tây</label>
+                    <select id="card-suit" required class="pixel-input w-full px-3 py-2.5">
+                        <option value="hearts">♥ Cơ</option>
+                        <option value="diamonds">♦ Rô</option>
+                        <option value="clubs">♣ Chuồn</option>
+                        <option value="spades">♠ Bích</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="card-rank" class="block text-xl text-slate-300 mb-1">Quân bài Tây</label>
+                    <select id="card-rank" required class="pixel-input w-full px-3 py-2.5">
+                        <option value="A">A (chuẩn 1 điểm)</option>
+                        <option value="2">2 (chuẩn 2 điểm)</option>
+                        <option value="3">3 (chuẩn 3 điểm)</option>
+                        <option value="4">4 (chuẩn 4 điểm)</option>
+                        <option value="5">5 (chuẩn 5 điểm)</option>
+                        <option value="6">6 (chuẩn 6 điểm)</option>
+                        <option value="7">7 (chuẩn 7 điểm)</option>
+                        <option value="8">8 (chuẩn 8 điểm)</option>
+                        <option value="9">9 (chuẩn 9 điểm)</option>
+                        <option value="10">10 (chuẩn 10 điểm)</option>
+                        <option value="J">J (chuẩn 11 điểm)</option>
+                        <option value="Q">Q (chuẩn 11 điểm)</option>
+                        <option value="K">K (chuẩn 11 điểm)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="card-score" class="block text-xl text-slate-300 mb-1">Điểm (1 – 11)</label>
+                    <div class="flex gap-2">
+                        <input id="card-score" type="number" min="1" max="11" value="1" required
+                            class="pixel-input w-full px-3 py-2.5 text-cyan-300">
+                        <button type="button" onclick="applyStandardScore()" title="Đặt điểm theo chuẩn quân bài Tây"
+                            class="pixel-btn btn-slate px-3 py-2 pixel-font text-[9px] shrink-0">
+                            CHUẨN
+                        </button>
+                    </div>
+                    <p class="text-base text-slate-400 mt-1">Điểm vừa là ATK vừa là máu trong trận.</p>
+                </div>
+
+                <div>
+                    <label for="card-effect" class="block text-xl text-slate-300 mb-1">Hiệu ứng (logic từ <code class="text-cyan-300">data/card-effects.json</code>)</label>
+                    <select id="card-effect" class="pixel-input w-full px-3 py-2.5">
+                        <option value="">Không có hiệu ứng</option>
+                    </select>
+                    <p id="card-effect-desc" class="text-base text-purple-300 mt-1">Không có hiệu ứng.</p>
+                </div>
+
+                <div class="sm:col-span-2 space-y-3">
+                    <div>
+                        <label for="card-image-file" class="block text-xl text-slate-300 mb-1">Tải ảnh riêng (tùy chọn)</label>
+                        <input id="card-image-file" type="file" accept="image/*"
+                            class="pixel-file pixel-inset w-full p-2 text-lg text-slate-300 cursor-pointer">
+                        <p class="text-base text-slate-400 mt-1">
+                            Khuyến nghị tỷ lệ 5:7 (500 × 700 px). Tự động đổi kích thước sang WebP.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột Preview trực tiếp -->
+            <div class="lg:col-span-4 space-y-4">
+                <div class="preview-stage">
+                    <span class="pixel-font text-[9px] text-slate-400">XEM TRƯỚC LÁ BÀI</span>
+                    <div id="live-card-preview"></div>
+                    <span id="live-effect-caption" class="text-lg text-slate-300 text-center">Không có hiệu ứng</span>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <button id="card-submit" type="submit" class="pixel-btn btn-green px-5 py-3 pixel-font text-[10px] flex-1">
+                        ＋ THÊM LÁ BÀI
+                    </button>
+                    <button type="button" onclick="resetCardForm()" class="pixel-btn btn-slate px-4 py-3 pixel-font text-[10px]">
+                        HỦY
+                    </button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <!-- Trạng thái nhanh bộ bài đang lọc -->
+    <section class="pixel-box p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1 min-w-0">
+            <span class="pixel-font text-[10px] text-slate-400">TRẠNG THÁI BỘ BÀI ĐANG LỌC</span>
+            <p id="filter-deck-summary" class="text-xl text-slate-200"></p>
+        </div>
+        <a href="deck-manager.html" class="pixel-btn btn-gold px-4 py-2.5 pixel-font text-[10px] shrink-0">
+            📚 MỞ MA TRẬN 52 LÁ
+        </a>
+    </section>
+
+    <!-- Kho lá bài & bộ lọc -->
+    <section class="pixel-box p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap justify-between items-center gap-3 border-b-2 border-slate-700 pb-3">
+            <h2 class="pixel-font text-xs sm:text-sm text-yellow-300">&gt; KHO LÁ BÀI</h2>
+            <span id="card-count" class="pixel-badge badge-info">0 / 0 LÁ</span>
+        </div>
+
+        <!-- Thanh lọc nâng cao -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <input id="card-search" type="search" placeholder="Tìm theo tên hoặc quân (vd: K, A)..."
+                class="pixel-input md:col-span-4 px-3 py-2.5">
+            <select id="filter-deck" class="pixel-input md:col-span-3 px-3 py-2.5">
+                <option value="">Tất cả bộ bài</option>
+            </select>
+            <select id="filter-effect" class="pixel-input md:col-span-2 px-3 py-2.5">
+                <option value="">Hiệu ứng: Tất cả</option>
+                <option value="yes">Có hiệu ứng</option>
+                <option value="no">Không hiệu ứng</option>
+            </select>
+            <select id="sort-cards" class="pixel-input md:col-span-3 px-3 py-2.5">
+                <option value="newest">Sắp xếp: Mới nhất</option>
+                <option value="standard">Sắp xếp: Tộc &amp; Quân</option>
+                <option value="score_desc">Điểm: Cao → Thấp</option>
+                <option value="score_asc">Điểm: Thấp → Cao</option>
+            </select>
+        </div>
+
+        <!-- Lọc nhanh theo tộc -->
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Lọc theo tộc bài Tây">
+            <button type="button" class="suit-chip is-active" data-suit-filter="" onclick="setSuitFilter('')">TẤT CẢ</button>
+            <button type="button" class="suit-chip chip-red" data-suit-filter="hearts" onclick="setSuitFilter('hearts')">♥ CƠ</button>
+            <button type="button" class="suit-chip chip-red" data-suit-filter="diamonds" onclick="setSuitFilter('diamonds')">♦ RÔ</button>
+            <button type="button" class="suit-chip" data-suit-filter="clubs" onclick="setSuitFilter('clubs')">♣ CHUỒN</button>
+            <button type="button" class="suit-chip" data-suit-filter="spades" onclick="setSuitFilter('spades')">♠ BÍCH</button>
+        </div>
+
+        <!-- Danh sách card -->
+        <div id="card-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+    </section>
+</div>
+
+<script src="./js/meme-storage.js"></script>
+<script src="./js/save-manager.js"></script>
+<script src="./js/gacha-data.js"></script>
+<script src="./js/card-effects-data.js"></script>
+<script src="./js/gacha-utils.js"></script>
+<script src="./js/card-ui.js"></script>
+<script src="./js/gacha-card.js"></script>
+</body>
+</html>

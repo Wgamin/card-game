@@ -60,7 +60,7 @@
 
     $('save-continue').onclick = () => { location.href = 'game.html'; };
     $('save-new').onclick = () => guard(async () => {
-        const name = prompt('Tên save mới (giữ card, đặt lại meme và tiến trình):', '');
+        const name = prompt('Tên save mới (52 card có hiệu ứng trong một bộ bài khởi đầu):', '');
         if (name === null) return;
         await SaveManager.create(name.trim());
         location.reload();
